@@ -1,0 +1,174 @@
+{
+  "name": "bugzer",
+  "displayName": "BUGZER",
+  "description": "Catch the Bugs Before They Catch You - Real-time code quality analyzer",
+  "version": "1.0.0",
+  "publisher": "bugzer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Abhishekk24/BUGZER.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Code Quality",
+    "Other"
+  ],
+  "keywords": [
+    "code-quality",
+    "ai-detection",
+    "duplicate-code",
+    "complexity",
+    "code-review",
+    "static-analysis"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bugzer.analyzeCurrentFile",
+        "title": "BUGZER: Analyze Current File"
+      },
+      {
+        "command": "bugzer.analyzeWorkspace",
+        "title": "BUGZER: Analyze Entire Workspace"
+      },
+      {
+        "command": "bugzer.cleanSelectedCode",
+        "title": "BUGZER: Clean Selected Code"
+      },
+      {
+        "command": "bugzer.rewriteSection",
+        "title": "BUGZER: Rewrite Section (AI)"
+      },
+      {
+        "command": "bugzer.showDashboard",
+        "title": "BUGZER: Show Dashboard"
+      },
+      {
+        "command": "bugzer.exportReport",
+        "title": "BUGZER: Export Quality Report"
+      },
+      {
+        "command": "bugzer.toggleRealTimeScan",
+        "title": "BUGZER: Toggle Real-Time Scan"
+      }
+    ],
+    "configuration": {
+      "title": "BUGZER",
+      "properties": {
+        "bugzer.enableRealTimeScan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Analyze files automatically as you edit"
+        },
+        "bugzer.minSeverity": {
+          "type": "string",
+          "default": "warning",
+          "enum": ["error", "warning", "info", "hint"],
+          "description": "Minimum severity to show in Problems panel (warning = hide info/hint)"
+        },
+        "bugzer.maxIssuesPerFile": {
+          "type": "number",
+          "default": 20,
+          "description": "Maximum number of issues shown per file"
+        },
+        "bugzer.complexityThreshold": {
+          "type": "number",
+          "default": 15,
+          "description": "Cyclomatic complexity threshold for warnings"
+        },
+        "bugzer.maxFunctionLength": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum function length (lines) before warning"
+        },
+        "bugzer.maxNestingDepth": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum nesting depth before warning"
+        },
+        "bugzer.duplicateSimilarityThreshold": {
+          "type": "number",
+          "default": 85,
+          "description": "Minimum similarity % to flag duplicate code (0-100)"
+        },
+        "bugzer.skipLargeFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Skip files larger than 3000 lines"
+        },
+        "bugzer.aiRewriteEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable AI rewrite features (requires API key)"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "bugzer.cleanSelectedCode",
+          "when": "editorHasSelection",
+          "group": "bugzer"
+        },
+        {
+          "command": "bugzer.rewriteSection",
+          "when": "editorHasSelection && config.bugzer.aiRewriteEnabled",
+          "group": "bugzer"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "bugzer.analyzeCurrentFile"
+        },
+        {
+          "command": "bugzer.analyzeWorkspace"
+        },
+        {
+          "command": "bugzer.showDashboard"
+        },
+        {
+          "command": "bugzer.exportReport"
+        },
+        {
+          "command": "bugzer.toggleRealTimeScan"
+        },
+        {
+          "command": "bugzer.cleanSelectedCode"
+        },
+        {
+          "command": "bugzer.rewriteSection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "eslint": "^8.0.0",
+    "glob": "^10.0.0",
+    "mocha": "^10.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "workerpool": "^6.3.1"
+  }
+}
